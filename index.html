@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101813" />
+  <title>WASTELAND // Open Frontier</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="Wasteland game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">W</span><div><strong>WASTELAND</strong><small>OPEN FRONTIER / SECTOR 09</small></div></div>
+      <div class="top-center"><span class="live-dot"></span><span id="zone-name">DUSTLANDS</span><i></i><span id="clock">DAY 01 · 08:42</span></div>
+      <div class="top-actions"><button id="map-btn" class="icon-btn" title="Map (M)">⌖ <span>MAP</span></button><button id="pause-btn" class="icon-btn" title="Pause (Esc)">Ⅱ <span>PAUSE</span></button></div>
+    </header>
+
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="mini-diamond">◆</span> ACTIVE CONTRACT <span class="contract-tag">MAIN</span></div>
+      <h2 id="mission-title">CLEAR THE OUTPOST</h2>
+      <div class="mission-progress"><div><span id="mission-copy">Hostiles eliminated</span><b id="kills-count">0 / 8</b></div><div class="progress-track"><i id="mission-progress"></i></div></div>
+      <div class="mission-reward"><span>CONTRACT REWARD</span><b>+250 <em>¢</em></b></div>
+    </section>
+
+    <div class="compass"><div class="compass-line"></div><span class="dir">W</span><span class="compass-player">▲</span><span class="dir active">N</span><span class="dir">E</span><span class="dir">S</span><div class="poi-dot"></div></div>
+
+    <section class="player-hud glass">
+      <div class="portrait"><span>R</span><i></i></div>
+      <div class="player-info"><div class="player-name">RANGER <span>LV <b id="level">01</b></span></div><div class="xp-track"><i id="xp-fill"></i></div><div class="xp-label"><span>FIELD EXPERIENCE</span><b id="xp-label">0 / 100 XP</b></div></div>
+      <div class="stat-bars">
+        <div class="bar-row health"><span>✚</span><div class="bar-track"><i id="health-fill"></i></div><b id="health-text">100</b></div>
+        <div class="bar-row stamina"><span>ϟ</span><div class="bar-track"><i id="stamina-fill"></i></div><b id="stamina-text">100</b></div>
+      </div>
+    </section>
+
+    <div class="weapon-hud glass"><div class="weapon-number">01</div><div class="weapon-copy"><b id="weapon-name">SERVICE PISTOL</b><small id="weapon-type">SEMI-AUTO · 9MM</small></div><div class="ammo"><strong id="ammo-count">12<span>/</span>48</strong><small>AMMO</small></div><div class="reload-indicator" id="reload-indicator">RELOADING</div></div>
+    <div class="money-badge glass"><span>¢</span><b id="money">350</b><small>SCRAP</small></div>
+
+    <div class="interaction-hint" id="interaction-hint"><span>E</span> <b>OPEN TRADER</b></div>
+    <div class="toast" id="toast"></div>
+
+    <aside class="right-rail"><button class="rail-button active" data-panel="gear"><span>◈</span><small>GEAR</small><kbd>I</kbd></button><button class="rail-button" data-panel="missions"><span>▤</span><small>LOG</small><kbd>J</kbd></button><button class="rail-button" data-panel="skills"><span>✧</span><small>SKILLS</small><kbd>U</kbd></button></aside>
+    <div class="controls-hint"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span><span><kbd>SHIFT</kbd> SPRINT</span><span><kbd>CLICK</kbd> FIRE</span><span><kbd>R</kbd> RELOAD</span><span><kbd>E</kbd> INTERACT</span></div>
+
+    <div class="mobile-controls" aria-label="Touch controls"><div class="joystick" id="joystick"><div class="stick"></div></div><button id="touch-fire">FIRE</button><button id="touch-reload">↻</button></div>
+
+    <section id="start-screen" class="screen visible">
+      <div class="start-backdrop"></div><div class="start-content">
+        <div class="start-kicker"><span></span> FRONTIER SURVIVAL SIMULATION / BUILD 0.9.4</div>
+        <div class="title-lockup"><div class="title-symbol">W</div><h1>THE<br/><em>WASTELAND</em></h1></div>
+        <p class="start-intro">The old world is gone. The frontier is yours to take.<br/>Scavenge, survive, and carve out a legend.</p>
+        <div class="difficulty-label">SELECT THREAT LEVEL <span>◆</span></div>
+        <div class="difficulty-options">
+          <button class="difficulty selected" data-difficulty="scout"><b>01</b><span><strong>SCOUT</strong><small>Forgiving · Learn the frontier</small></span><i></i></button>
+          <button class="difficulty" data-difficulty="survivor"><b>02</b><span><strong>SURVIVOR</strong><small>Balanced · The intended run</small></span><i></i></button>
+          <button class="difficulty" data-difficulty="nightmare"><b>03</b><span><strong>NIGHTMARE</strong><small>Brutal · No second chances</small></span><i></i></button>
+        </div>
+        <button id="start-btn" class="primary-btn">ENTER THE FRONTIER <span>→</span></button>
+        <div class="start-foot"><span>◉ AUTOSAVE ENABLED</span><span>SOLO EXPEDITION</span></div>
+      </div>
+      <div class="start-side"><div class="side-coordinate">40° 43' 12.8" N<br/>114° 02' 05.1" W</div><div class="side-rule"></div><div class="side-label">LAST KNOWN TRANSMISSION</div><p>“If you can hear this...<br/>don't follow the lights.”</p><div class="signal">SIGNAL LOST <span>▮▮▯▯▯</span></div></div>
+    </section>
+
+    <section id="shop-screen" class="modal-screen"><div class="modal-panel shop-panel"><button class="close-btn" data-close>×</button><div class="modal-kicker">TRADER / SAFEHOUSE 01</div><h2>THE <em>ARMORY</em></h2><p class="modal-sub">Trade salvage for a fighting chance.</p><div class="shop-tabs"><button class="selected" data-shop-tab="buy">BUY GEAR</button><button data-shop-tab="sell">SELL GEAR</button><span>YOUR SCRAP <b>¢ <i class="shop-money">350</i></b></span></div><div class="shop-list" id="shop-list"></div><div class="shop-foot">Stock refreshes when you discover a new region. <span>ESC TO CLOSE</span></div></div></section>
+
+    <section id="pause-screen" class="modal-screen"><div class="modal-panel pause-panel"><div class="modal-kicker">EXPEDITION PAUSED</div><h2>TAKE A <em>BREATHER</em></h2><p class="modal-sub">The frontier will wait.</p><button id="resume-btn" class="primary-btn">BACK TO THE WILD <span>→</span></button><div class="pause-stats"><span>THREAT LEVEL <b id="pause-difficulty">SCOUT</b></span><span>HOSTILES <b id="pause-kills">0</b></span><span>SCRAP <b id="pause-scrap">350</b></span></div></div></section>
+
+    <section id="map-screen" class="modal-screen"><div class="modal-panel map-panel"><button class="close-btn" data-close>×</button><div class="modal-kicker">REGION ATLAS / SECTOR 09</div><h2>THE <em>FRONTIER</em></h2><div class="big-map" id="big-map"><div class="map-marker player-marker">▲</div><span class="map-label label-base">CAMP HAVEN</span><span class="map-label label-ridge">IRON RIDGE</span><span class="map-label label-swamp">MIREWOOD</span><span class="map-label label-ruins">OLD TOWN</span></div><div class="map-legend"><span><i class="you-dot"></i> YOU</span><span><i class="poi-icon">◆</i> OUTPOST</span><span><i class="enemy-icon">!</i> HOSTILE ZONE</span><span>UNDISCOVERED AREAS ARE DANGEROUS</span></div></div></section>
+
+    <section id="end-screen" class="screen end-screen"><div class="end-card"><div class="modal-kicker" id="end-kicker">EXPEDITION REPORT</div><h2 id="end-title">FRONTIER <em>SECURED</em></h2><p id="end-copy">You survived the wilds.</p><div class="end-stats"><span>HOSTILES ELIMINATED <b id="end-kills">0</b></span><span>SCRAP COLLECTED <b id="end-money">0</b></span><span>THREAT LEVEL <b id="end-difficulty">SCOUT</b></span></div><button id="again-btn" class="primary-btn">DEPLOY AGAIN <span>→</span></button></div></section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
